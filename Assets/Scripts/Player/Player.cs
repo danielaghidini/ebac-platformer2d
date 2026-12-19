@@ -13,6 +13,10 @@ public class Player : MonoBehaviour
     public float forceJump = 34f;
     public float friction = 80f;
 
+    [Header("Animation Setup")]
+    public Animator animator;
+    public string boolRun = "Run";
+
     private float _currentSpeed;
     private ContactFilter2D _groundFilter;
 
@@ -42,6 +46,7 @@ public class Player : MonoBehaviour
         _currentSpeed = Keyboard.current.shiftKey.isPressed ? speedRun : speed;
 
         Vector2 velocity = myRigidbody.linearVelocity;
+        bool isMoving = true;
 
         if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
         {
@@ -56,9 +61,19 @@ public class Player : MonoBehaviour
         else
         {
             velocity.x = Mathf.MoveTowards(velocity.x, 0, friction * Time.deltaTime);
+            isMoving = false;
         }
 
         myRigidbody.linearVelocity = velocity;
+        UpdateAnimation(isMoving);
+    }
+
+    private void UpdateAnimation(bool isMoving)
+    {
+        animator.SetBool(boolRun, isMoving);
+
+        // Com Shift a animacao acelera junto com o personagem
+        animator.speed = isMoving ? _currentSpeed / speed : 1f;
     }
 
     private void HandleJump()
@@ -78,6 +93,7 @@ public class Player : MonoBehaviour
     {
         // Morto nao se mexe mais
         myRigidbody.linearVelocity = Vector2.zero;
+        UpdateAnimation(false);
         enabled = false;
     }
 }
