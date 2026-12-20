@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17907d48d93e7fa4989df82be5cd1889, type: 3}
+  m_Name: SOPlayer01
+  m_EditorClassIdentifier: Assembly-CSharp::SOPlayerSetup
+  speed: 14
+  speedRun: 24
+  forceJump: 34
+  friction: 80
+  boolRun: Run

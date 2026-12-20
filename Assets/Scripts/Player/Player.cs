@@ -7,15 +7,9 @@ public class Player : MonoBehaviour
     public HealthBase healthBase;
     public Transform visual;
 
-    [Header("Speed Setup")]
-    public float speed = 14f;
-    public float speedRun = 24f;
-    public float forceJump = 34f;
-    public float friction = 80f;
-
-    [Header("Animation Setup")]
+    [Header("Setup")]
+    public SOPlayerSetup soPlayerSetup;
     public Animator animator;
-    public string boolRun = "Run";
 
     private float _currentSpeed;
     private ContactFilter2D _groundFilter;
@@ -43,7 +37,7 @@ public class Player : MonoBehaviour
     private void HandleMovement()
     {
         // Segurar Shift faz o personagem correr
-        _currentSpeed = Keyboard.current.shiftKey.isPressed ? speedRun : speed;
+        _currentSpeed = Keyboard.current.shiftKey.isPressed ? soPlayerSetup.speedRun : soPlayerSetup.speed;
 
         Vector2 velocity = myRigidbody.linearVelocity;
         bool isMoving = true;
@@ -60,7 +54,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            velocity.x = Mathf.MoveTowards(velocity.x, 0, friction * Time.deltaTime);
+            velocity.x = Mathf.MoveTowards(velocity.x, 0, soPlayerSetup.friction * Time.deltaTime);
             isMoving = false;
         }
 
@@ -70,16 +64,16 @@ public class Player : MonoBehaviour
 
     private void UpdateAnimation(bool isMoving)
     {
-        animator.SetBool(boolRun, isMoving);
+        animator.SetBool(soPlayerSetup.boolRun, isMoving);
 
         // Com Shift a animacao acelera junto com o personagem
-        animator.speed = isMoving ? _currentSpeed / speed : 1f;
+        animator.speed = isMoving ? _currentSpeed / soPlayerSetup.speed : 1f;
     }
 
     private void HandleJump()
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame && myRigidbody.IsTouching(_groundFilter))
-            myRigidbody.linearVelocity = new Vector2(myRigidbody.linearVelocity.x, forceJump);
+            myRigidbody.linearVelocity = new Vector2(myRigidbody.linearVelocity.x, soPlayerSetup.forceJump);
     }
 
     private void Flip(int direction)

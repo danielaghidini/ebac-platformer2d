@@ -1,13 +1,12 @@
-using TMPro;
 using UnityEngine;
 
-// Guarda quantas moedas o jogador pegou e mostra na tela
+// Soma as moedas que o jogador pegou e guarda nos Scriptable Objects
 public class ItemManager : MonoBehaviour
 {
     public static ItemManager Instance;
 
-    public int coins;
-    public TextMeshProUGUI uiTextCoins;
+    public SOInt coins;
+    public SOInt redCoins;
 
     private void Awake()
     {
@@ -25,18 +24,17 @@ public class ItemManager : MonoBehaviour
 
     private void ResetCoins()
     {
-        coins = 0;
-        UpdateUI();
+        coins.value = 0;
+        redCoins.value = 0;
     }
 
     public void AddCoins(int amount = 1)
     {
-        coins += amount;
-        UpdateUI();
+        coins.value += amount;
     }
 
-    private void UpdateUI()
+    public void AddRedCoins(int amount = 1)
     {
-        uiTextCoins.text = "x " + coins;
+        redCoins.value += amount;
     }
 }
