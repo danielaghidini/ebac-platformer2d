@@ -11,13 +11,20 @@ public class Player : MonoBehaviour
     public SOPlayerSetup soPlayerSetup;
     public Animator animator;
 
+    [Header("Jump Collision Check")]
+    public Collider2D playerCollider;
+    public float spaceToGround = 0.1f;
+
+    [Header("VFX")]
+    public ParticleSystem jumpVFX;
+
     private float _currentSpeed;
-    private ContactFilter2D _groundFilter;
+    private float _distToGround;
 
     private void Awake()
     {
-        // So conta como chao o que estiver embaixo do personagem
-        _groundFilter.SetNormalAngle(45f, 135f);
+        // Distancia do meio do personagem ate o pe
+        _distToGround = playerCollider.bounds.extents.y;
         healthBase.OnKill += OnPlayerKill;
     }
 
@@ -70,10 +77,25 @@ public class Player : MonoBehaviour
         animator.speed = isMoving ? _currentSpeed / soPlayerSetup.speed : 1f;
     }
 
+    // Dispara um raio para baixo: se bater em algo, o personagem esta no chao
+    private bool IsGrounded()
+    {
+        return Physics2D.Raycast(playerCollider.bounds.center, Vector2.down, _distToGround + spaceToGround);
+    }
+
     private void HandleJump()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && myRigidbody.IsTouching(_groundFilter))
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded())
+        {
             myRigidbody.linearVelocity = new Vector2(myRigidbody.linearVelocity.x, soPlayerSetup.forceJump);
+            PlayJumpVFX();
+        }
+    }
+
+    private void PlayJumpVFX()
+    {
+        if (jumpVFX != null)
+            jumpVFX.Play();
     }
 
     private void Flip(int direction)

@@ -3,6 +3,7 @@ public class ItemCollectableRedCoin : ItemCollectableBase
 {
     protected override void OnCollect()
     {
+        base.OnCollect();
         ItemManager.Instance.AddRedCoins();
     }
 }

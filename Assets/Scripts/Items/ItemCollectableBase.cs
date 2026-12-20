@@ -4,6 +4,14 @@ using UnityEngine;
 public class ItemCollectableBase : MonoBehaviour
 {
     public string compareTag = "Player";
+    public ParticleSystem coinVFX;
+
+    private void Awake()
+    {
+        // Tira o efeito de dentro da moeda, para ele nao sumir junto com ela
+        if (coinVFX != null)
+            coinVFX.transform.SetParent(null);
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -19,5 +27,9 @@ public class ItemCollectableBase : MonoBehaviour
         OnCollect();
     }
 
-    protected virtual void OnCollect() { }
+    protected virtual void OnCollect()
+    {
+        if (coinVFX != null)
+            coinVFX.Play();
+    }
 }
