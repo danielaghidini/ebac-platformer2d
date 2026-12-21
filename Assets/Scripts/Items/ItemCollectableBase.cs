@@ -6,11 +6,17 @@ public class ItemCollectableBase : MonoBehaviour
     public string compareTag = "Player";
     public ParticleSystem coinVFX;
 
+    [Header("Sounds")]
+    public AudioSource audioSource;
+
     private void Awake()
     {
-        // Tira o efeito de dentro da moeda, para ele nao sumir junto com ela
+        // Tira o efeito e o som de dentro da moeda, para nao sumirem junto com ela
         if (coinVFX != null)
             coinVFX.transform.SetParent(null);
+
+        if (audioSource != null)
+            audioSource.transform.SetParent(null);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -31,5 +37,8 @@ public class ItemCollectableBase : MonoBehaviour
     {
         if (coinVFX != null)
             coinVFX.Play();
+
+        if (audioSource != null)
+            audioSource.Play();
     }
 }

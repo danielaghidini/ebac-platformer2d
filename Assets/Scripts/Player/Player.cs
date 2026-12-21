@@ -18,6 +18,12 @@ public class Player : MonoBehaviour
     [Header("VFX")]
     public ParticleSystem jumpVFX;
 
+    [Header("Sounds")]
+    public AudioSource jumpSound;
+
+    [Header("UI")]
+    public GameObject uiEndGame;
+
     private float _currentSpeed;
     private float _distToGround;
 
@@ -61,7 +67,16 @@ public class Player : MonoBehaviour
         }
         else
         {
-            velocity.x = Mathf.MoveTowards(velocity.x, 0, soPlayerSetup.friction * Time.deltaTime);
+            // Sem tecla apertada, a friccao diminui a velocidade ate parar
+            float friction = soPlayerSetup.friction * Time.deltaTime;
+
+            if (velocity.x > friction)
+                velocity.x -= friction;
+            else if (velocity.x < -friction)
+                velocity.x += friction;
+            else
+                velocity.x = 0;
+
             isMoving = false;
         }
 
@@ -89,6 +104,10 @@ public class Player : MonoBehaviour
         {
             myRigidbody.linearVelocity = new Vector2(myRigidbody.linearVelocity.x, soPlayerSetup.forceJump);
             PlayJumpVFX();
+
+            // Toca o som do pulo
+            if (jumpSound != null)
+                jumpSound.Play();
         }
     }
 
@@ -111,5 +130,9 @@ public class Player : MonoBehaviour
         myRigidbody.linearVelocity = Vector2.zero;
         UpdateAnimation(false);
         enabled = false;
+
+        // Mostra a tela de fim de jogo
+        if (uiEndGame != null)
+            uiEndGame.SetActive(true);
     }
 }
